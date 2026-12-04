@@ -1618,7 +1618,7 @@ footer .container::after {
                         <i class="fas fa-envelope"></i>
                         <div>
                             <strong>Emel</strong>
-                            <a href="mailto:arauperlis975@gmail.com">arauperlis975@gmail.com</a>
+                            <a href="mailto:kucingsarawak1000@gmail.com">kucingsarawak1000@gmail.com</a>
                         </div>
                     </div>
                     <div class="info-item">
@@ -2051,7 +2051,8 @@ document.querySelectorAll('.stat h3').forEach(el => statObserver.observe(el));
 
 
 // borang contact
-// nota: belum sambung ke server, ni tunjuk mesej berjaya je
+// mesej dihantar ke emel saya guna FormSubmit (formsubmit.co)
+const emailSaya = 'kucingsarawak1000@gmail.com';
 const form = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 
@@ -2066,7 +2067,7 @@ function showStatus(type, msg) {
     }, 5000);
 }
 
-form.addEventListener('submit', e => {
+form.addEventListener('submit', async e => {
     e.preventDefault();
 
     const data = new FormData(form);
@@ -2089,16 +2090,36 @@ form.addEventListener('submit', e => {
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menghantar...';
     btn.disabled = true;
 
-    setTimeout(() => {
+    try {
+        const res = await fetch('https://formsubmit.co/ajax/' + emailSaya, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+                Nama: name,
+                Emel: email,
+                Subjek: data.get('subject').trim() || '(tiada subjek)',
+                Mesej: message,
+                _subject: 'Mesej baru dari Portfolio: ' + (data.get('subject').trim() || name),
+                _replyto: email,
+                _template: 'table',
+                _captcha: 'false'
+            })
+        });
+        const result = await res.json();
+        if (!res.ok || String(result.success) !== 'true') throw new Error(result.message);
+
         showStatus('success', 'Terima kasih! Mesej awak dah dihantar.');
         form.reset();
         btn.innerHTML = '<i class="fas fa-check"></i> Dihantar!';
-
         setTimeout(() => {
             btn.innerHTML = oldText;
             btn.disabled = false;
         }, 2000);
-    }, 1500);
+    } catch (err) {
+        showStatus('error', 'Mesej tak dapat dihantar. Cuba lagi atau emel saya terus.');
+        btn.innerHTML = oldText;
+        btn.disabled = false;
+    }
 });
 
 
