@@ -1658,7 +1658,7 @@ footer .container::after {
                 <div class="tech-tags" id="modalTech"></div>
 
                 <div class="modal-actions">
-                    <a href="#" target="_blank" class="btn-primary" id="modalLive" data-key="live_link">>
+                    <a href="#" target="_blank" class="btn-primary" id="modalLive" data-key="live_link">
                         <i class="fas fa-external-link-alt"></i> Pautan Luar
                     </a>
                     <a href="#" target="_blank" class="btn-secondary" id="modalGithub">
@@ -1737,7 +1737,7 @@ const projects = [
         image: 'gambar/kelas.jpg',
         tech: ['SQL', 'JAVASCRIPT', 'PHP', 'CSS', 'HTML'],
         live_link: 'blmtersedia',
-        github_link: 'https://github.com/tiadanamadisini''
+        github_link: 'https://github.com/tiadanamadisini'
     },
     {
         type: 'code',
@@ -1983,7 +1983,7 @@ modal.addEventListener('click', e => {
 
 
 // popup "oh no" bila link belum ada
-[modalApk, modalIpa].forEach(link => {
+[modalApk, modalIpa , modalLive].forEach(link => {
     link.addEventListener('click', e => {
         if (current && current[link.dataset.key] === 'blmtersedia') {
             e.preventDefault();
